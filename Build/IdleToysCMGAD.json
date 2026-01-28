@@ -1,0 +1,16 @@
+{
+"companyName": "Epic Earth Games",
+"productName": "Idle Toy Factory",
+"productVersion": "1.0",
+"dataUrl": "IdleToysCMGAD.data.unityweb",
+"wasmCodeUrl": "IdleToysCMGAD.wasm.code.unityweb",
+"wasmFrameworkUrl": "IdleToysCMGAD.wasm.framework.unityweb",
+"graphicsAPI": ["WebGL 2.0","WebGL 1.0"],
+"webglContextAttributes": {"preserveDrawingBuffer": false},
+"splashScreenStyle": "Light",
+"backgroundColor": "#FFFFFF",
+"cacheControl": {"default": "must-revalidate"},
+"developmentBuild": false,
+"multithreading": false,
+"unityVersion": "2019.2.9f1"
+}

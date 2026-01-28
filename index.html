@@ -1,0 +1,49 @@
+<!-- 1745409797233 -->
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <script src="./patch/cloner-v2.js"></script>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Idle Toy Factory - Play it now at CoolmathGames.com</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+	<script src="./patch/google/jquery-3.6.3.min.js?https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+	<script type="text/javascript" src="./patch/coolmathgames/cmg-ads.js?https://www.coolmathgames.com/sites/default/files/cmg-ads.js"></script>
+	<script>
+	function triggerAdBreak() {
+        cmgAdBreak();
+        // var eventObject = new Event("adBreakStart");
+        // document.dispatchEvent(eventObject);
+		
+		// setTimeout(() => {
+        // var eventObject = new Event("adBreakComplete");
+        // document.dispatchEvent(eventObject);
+		// }, 5000);
+		
+    }
+    // To trigger the event Listener adBreakStart
+    document.addEventListener("adBreakStart", () => {
+    	console.log("AdBreak Started")
+	//TODO:  Developer needs to add the logic to pause the game and sound here
+	gameInstance.SendMessage("CMG", "PauseGame");
+    });  
+    // To trigger the event Listener  adBreakComplete
+    document.addEventListener("adBreakComplete", () => {
+    	console.log("adBreak Complete")
+	//TODO:  Developer needs to add the logic to resume the game and sound here
+	gameInstance.SendMessage("CMG", "ResumeGame");
+    });    
+    </script>
+    <script src="TemplateData/UnityProgress.js"></script>
+    <script src="Build/UnityLoader.js"></script>
+    <script>
+        var gameInstance = UnityLoader.instantiate("gameContainer", "Build/IdleToysCMGAD.json", {onProgress: UnityProgress});
+    </script>
+</head>
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+<div class="webgl-content">
+    <div id="gameContainer" style="width: 910px; height: 512px"></div>
+</div>
+	<script src="TemplateData/Resize.js"></script>
+</body>
+</html>
